@@ -1042,7 +1042,7 @@ show(0);
    2. Visit your portfolio once with ?me=1 so your own visits never trigger alerts (?me=0 to test).
    3. Share tagged links: ?src=upwork, ?src=linkedin, ?src=onlinejobs, ?src=resume */
 (function(){
-  var NOTIFY_ENDPOINT="";
+  var NOTIFY_ENDPOINT="https://script.google.com/macros/s/AKfycbx_cRgeltyyisuUU6-xixajm_ts3AZZA4MLKPiTnaS0QkkFXyqbqlxW6c2VablQ52PC/exec";
   try{
     var params=new URLSearchParams(location.search);
     if(params.get("me")==="1"){localStorage.setItem("mk_ignore_track","1");return;}
