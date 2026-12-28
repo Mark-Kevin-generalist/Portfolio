@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales &amp; Operations Workflow Hub — Interactive White-Label Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Modern Indigo-Slate SaaS Palette */
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-border: #c7d2fe;
+  --accent-glow: rgba(79, 70, 229, 0.14);
+
+  /* Legacy alias mapped cleanly to accent */
+  --aed-red: #4f46e5;
+  --aed-red-dark: #4338ca;
+  --aed-red-soft: #eef2ff;
+  --aed-red-border: #c7d2fe;
+
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-400: #94a3b8;
+
+  --bg-page: #f6f8fc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --green-border: #a7f3d0;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --blue-border: #bfdbfe;
+  --rose: #e11d48;
+  --rose-bg: #fff1f2;
+  --rose-border: #fecdd3;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.09), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 24px 56px -12px rgba(15, 23, 42, 0.22);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.09), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 95% 10%, rgba(14, 165, 233, 0.06), transparent 55%),
+    var(--bg-page);
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .brand-text {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.hidden { display: none !important; }
+
+/* Subtle Custom Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.24); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.42); }
+
+/* --- Sleek Single-Row Frosted Glass Top Navigation --- */
+.web-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 45;
+}
+
+.topbar-row {
+  padding: 8px 20px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.topbar-nav-row {
+  padding: 5px 20px 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.055);
+  display: flex;
+  align-items: center;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.brand-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-group:hover .brand-logo {
+  transform: scale(1.03);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-group:hover .brand-mark {
+  transform: scale(1.06);
+}
+
+.brand-text {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink-900);
+}
+
+.brand-thin {
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(15, 23, 42, 0.04);
+  padding: 4px;
+  border-radius: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  width: fit-content;
+  max-width: 100%;
+}
+.topnav::-webkit-scrollbar { display: none; }
+
+.nav-item {
+  padding: 6px 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-700);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-item:hover {
+  color: var(--ink-900);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.nav-item.active {
+  color: var(--accent);
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.cmd-trigger {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-500);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.cmd-trigger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-700);
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(25deg);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease;
+}
+.status-pill:hover { transform: translateY(-0.5px); }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; }
+.status-demo { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.status-demo .status-dot { background: #f59e0b; }
+.status-live { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.status-live .status-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+
+/* --- Stepper (Quote Builder Only) --- */
+.stepper {
+  background: rgba(248, 250, 252, 0.85);
+  border-top: 1px solid var(--border);
+}
+.stepper-inner {
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+.step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink-700);
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.step-item:disabled { opacity: 0.42; cursor: not-allowed; }
+.step-num {
+  width: 21px; height: 21px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; background: #e2e8f0; color: var(--ink-700);
+}
+.step-item.active { background: #fff; border-color: var(--accent-border); box-shadow: var(--shadow-xs); }
+.step-item.active .step-num { background: var(--accent); color: #fff; }
+.step-item.done .step-num { background: var(--green); color: #fff; }
+.step-text { display: flex; flex-direction: column; line-height: 1.15; }
+.step-text strong { font-size: 12px; color: var(--ink-900); }
+.step-text small { font-size: 10.5px; color: var(--ink-500); max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+.step-arrow { color: var(--ink-400); }
+
+/* --- Main Container + Smooth Entrance --- */
+.main-container {
+  padding: 14px 20px 42px;
+  width: 100%;
+  max-width: 100%;
+  animation: pageIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 14px; margin-bottom: 12px; flex-wrap: wrap;
+}
+.page-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+.page-desc { margin: 2px 0 0; font-size: 13px; color: var(--ink-500); }
+
+/* --- Modern Buttons & Inputs --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 13px;
+  border-radius: 8px; border: 1px solid transparent; cursor: pointer;
+  transition: all 0.14s cubic-bezier(0.22, 1, 0.36, 1); text-decoration: none;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary {
+  background: linear-gradient(180deg, #5b52f0 0%, #4f46e5 100%);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #4f46e5 0%, #4338ca 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+.btn-dark { background: var(--ink-900); color: #fff; }
+.btn-dark:hover:not(:disabled) { background: #1e293b; transform: translateY(-1px); }
+.btn-outline { background: #fff; color: var(--ink-700); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+.btn-outline:hover:not(:disabled) { background: #f8fafc; color: var(--ink-900); border-color: rgba(15, 23, 42, 0.28); }
+.btn-ghost { background: transparent; color: var(--ink-500); }
+.btn-ghost:hover:not(:disabled) { background: rgba(15, 23, 42, 0.05); color: var(--ink-900); }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; }
+.btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
+
+.input, .select, .textarea {
+  width: 100%; font-family: inherit; font-size: 13px; padding: 7px 11px;
+  border: 1px solid var(--border-strong); border-radius: 8px; background: #fff;
+  color: var(--ink-900); outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.input-sm, .select-sm { font-size: 12.5px; padding: 6px 10px; }
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* --- Elevated Floating Cards & KPIs --- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-500); }
+.kpi-value { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-900); margin-top: 5px; }
+.kpi-sub { font-size: 12px; color: var(--ink-500); margin-top: 3px; }
+
+.filter-card { padding: 10px 12px; margin-bottom: 12px; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; align-items: end; }
+.filter-field { display: flex; flex-direction: column; gap: 4px; }
+.filter-field label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-500); }
+
+/* --- Modern Pill Tabs --- */
+.tabs-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 6px 13px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tab-btn:hover { color: var(--ink-900); background: rgba(15, 23, 42, 0.04); }
+.tab-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  font-weight: 700;
+}
+
+.pill-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.pill-toggle {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink-700);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+.pill-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.pill-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28); }
+
+/* --- Refined Badges & Interactive Click-to-Copy SKUs --- */
+.badge {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; background: #f1f5f9; color: var(--ink-700);
+  border: 1px solid rgba(15, 23, 42, 0.07); white-space: nowrap;
+}
+.badge-red { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-border); }
+.badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.badge-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+.sku-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; background: #f8fafc; color: var(--ink-700);
+  padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border-strong);
+  white-space: nowrap; cursor: copy;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.sku-tag:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* --- Modern Airy Data Tables (Frosted Light Headers — No Harsh Black Bars) --- */
+.table-card { overflow: hidden; }
+.table-scroll { overflow-x: auto; max-height: calc(100vh - 175px); overflow-y: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.75px;
+}
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(248, 250, 252, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--ink-500);
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+.data-table thead th[data-sort]:hover {
+  color: var(--accent);
+  background: #eef2ff;
+}
+.data-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.055);
+  vertical-align: middle;
+  transition: background 0.1s ease;
+}
+.data-table tbody tr:hover td {
+  background: rgba(79, 70, 229, 0.045);
+}
+
+/* Pricing Matrix: Large Crisp Brand Logos + Conspicuous Darker Row Hover + Subtle Distinct Cell Hover */
+.pricing-brand-logo {
+  height: 36px;
+  width: 112px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+.pricing-table tbody tr:hover td {
+  background: rgba(15, 23, 42, 0.10) !important;
+}
+.pricing-table tbody tr:hover td:hover {
+  background: rgba(79, 70, 229, 0.16) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(79, 70, 229, 0.35);
+}
+
+.data-table .tier-highlight {
+  background: rgba(79, 70, 229, 0.07);
+  font-weight: 800;
+  color: var(--accent);
+}
+.data-table th.tier-highlight-head {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+/* --- Brochures Draggable PDF Thumbnail Grid --- */
+.brochure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.brochure-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.brochure-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-border);
+}
+.brochure-card:active { cursor: grabbing; }
+.brochure-thumb {
+  height: 190px;
+  background: #f1f5f9;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.brochure-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brochure-pdf-frame {
+  width: 100%;
+  height: 220px;
+  border: none;
+  pointer-events: none;
+  background: #fff;
+}
+.brochure-drag-overlay {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.brochure-body {
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+/* --- Employee Sign-In Screen --- */
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(79, 70, 229, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 90% 90%, rgba(14, 165, 233, 0.12), transparent 55%),
+    #f6f8fc;
+}
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- In-App Floating Transparent Quote Checker --- */
+.floating-checker {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 390px;
+  max-height: 82vh;
+  z-index: 110;
+  background: rgba(15, 23, 42, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.floating-checker:hover { background: rgba(15, 23, 42, 0.92); }
+.fc-head {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(79, 70, 229, 0.32);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: move;
+  user-select: none;
+}
+.fc-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.42;
+}
+.fc-check {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-left: 3px solid #94a3b8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.fc-check.pass { border-left-color: #10b981; }
+.fc-check.fail { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.16); }
+.fc-check.warn { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
+.fc-check.info { border-left-color: #38bdf8; }
+
+/* --- Product Matrix 2-Column Photo Cards --- */
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 980px) { .pm-grid { grid-template-columns: 1fr; } }
+
+.pm-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.pm-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
+.pm-card.compared { border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+
+.pm-card-top {
+  display: grid;
+  grid-template-columns: 144px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+@media (max-width: 560px) { .pm-card-top { grid-template-columns: 1fr; } }
+
+.pm-photo-box {
+  width: 144px;
+  height: 128px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.pm-photo-box:hover { transform: scale(1.03); border-color: var(--accent-border); }
+.pm-photo-box img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.pm-brand-logo { height: 20px; max-width: 92px; object-fit: contain; display: inline-block; vertical-align: middle; }
+
+.pm-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; font-size: 12.25px; line-height: 1.45; }
+.pm-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; color: var(--ink-700); }
+.pm-box.full { grid-column: 1 / -1; }
+.pm-box strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-500); margin-bottom: 3px; }
+
+/* --- Flyers / PDFs Gallery --- */
+.flyer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+.flyer-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.flyer-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
+.flyer-preview { height: 205px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; border-bottom: 1px solid var(--border); }
+.flyer-preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+.flyer-card:hover .flyer-preview img { transform: scale(1.03); }
+.flyer-pdf-stub { text-align: center; padding: 20px; color: var(--ink-700); }
+.flyer-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
+
+.consultant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.consultant-card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow-sm); }
+
+/* --- Quote Builder Styles --- */
+.search-bar-card { padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.search-input-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-input-wrap .input { padding-left: 32px; }
+.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--ink-400); pointer-events: none; font-size: 14px; }
+.context-strip { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; box-shadow: var(--shadow-xs); }
+.context-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--ink-700); margin-top: 3px; }
+.account-grid, .contact-grid, .quote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 12px; }
+.select-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; cursor: pointer; transition: all 0.15s ease; box-shadow: var(--shadow-xs); }
+.select-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.select-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.select-card h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.card-details { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-500); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--bg-subtle); font-size: 12px; color: var(--ink-500); }
+.card-cta { color: var(--accent); font-weight: 700; }
+.new-quote-panel { padding: 16px; margin-bottom: 14px; border: 1.5px solid var(--accent-border); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.form-field { display: flex; flex-direction: column; gap: 4px; }
+.form-field label { font-size: 11.5px; font-weight: 700; color: var(--ink-700); }
+.form-field.full { grid-column: 1 / -1; }
+.form-hint { font-size: 11px; color: var(--ink-500); }
+
+.builder-layout { display: grid; grid-template-columns: minmax(350px, 44%) minmax(420px, 56%); gap: 14px; align-items: start; }
+@media (max-width: 1120px) { .builder-layout { grid-template-columns: 1fr; } }
+.catalog-pane { display: flex; flex-direction: column; max-height: calc(100vh - 135px); overflow: hidden; position: sticky; top: 108px; }
+.pane-header { padding: 12px 14px; border-bottom: 1px solid var(--border); background: #fff; }
+.pane-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pane-title-row h2 { margin: 0; font-size: 15px; font-weight: 800; }
+.catalog-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.catalog-scroll { overflow-y: auto; flex: 1; background: #fcfdff; }
+.brand-group-block { border-bottom: 1px solid var(--border); }
+.brand-accordion-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 13px; background: #f8fafc; border: none; cursor: pointer; text-align: left; font-family: inherit; transition: background 0.12s ease; }
+.brand-accordion-btn:hover { background: #eef2ff; }
+.brand-accordion-left { display: flex; align-items: center; gap: 8px; }
+.chevron { display: inline-block; font-size: 10px; color: var(--ink-500); transition: transform 0.16s ease; width: 14px; text-align: center; }
+.brand-group-block.open .chevron { transform: rotate(90deg); color: var(--accent); }
+.brand-name { font-size: 13px; font-weight: 700; color: var(--ink-900); }
+.brand-badges { display: flex; align-items: center; gap: 6px; }
+.brand-items { display: none; background: #fff; }
+.brand-group-block.open .brand-items { display: block; }
+.product-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 9px; align-items: start; padding: 8px 13px 8px 16px; border-top: 1px solid #f1f5f9; cursor: pointer; transition: background 0.1s ease; }
+.product-row:hover { background: #f8fafc; }
+.product-row.selected { background: var(--accent-soft); }
+.product-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+.product-main { min-width: 0; }
+.product-name { font-size: 12.5px; font-weight: 600; color: var(--ink-900); line-height: 1.3; }
+.product-meta { display: flex; align-items: center; gap: 7px; margin-top: 3px; flex-wrap: wrap; }
+.product-family { font-size: 11px; color: var(--ink-500); }
+.product-price { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.quote-pane { display: flex; flex-direction: column; gap: 12px; }
+.quote-header-card { padding: 13px 15px; }
+.quote-header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.quote-header-top h2 { margin: 0; font-size: 16.5px; font-weight: 800; }
+.quote-actions-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.quote-table-wrap { overflow-x: auto; }
+.line-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.line-table th { text-align: left; padding: 8px 10px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-500); background: #f8fafc; border-bottom: 1px solid var(--border); }
+.line-table td { padding: 8px 10px; border-bottom: 1px solid rgba(15, 23, 42, 0.05); vertical-align: middle; }
+.num-input { width: 70px; padding: 5px 7px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 12.5px; text-align: right; }
+.num-input.price-input { width: 92px; }
+.num-input.qty-input { width: 62px; }
+.num-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.list-hint { display: block; font-size: 10.5px; color: var(--ink-500); text-align: right; margin-top: 2px; }
+.remove-btn { background: none; border: none; color: var(--ink-400); font-size: 17px; cursor: pointer; padding: 3px 6px; border-radius: 6px; }
+.remove-btn:hover { background: var(--rose-bg); color: var(--rose); }
+.totals-footer { padding: 14px 16px; background: #f8fafc; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 245px; gap: 14px; align-items: start; }
+@media (max-width: 720px) { .totals-footer { grid-template-columns: 1fr; } }
+.totals-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+.totals-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 4px 0; color: var(--ink-700); }
+.totals-row.grand { margin-top: 5px; padding-top: 8px; border-top: 1.5px solid var(--ink-900); font-size: 15.5px; font-weight: 800; color: var(--ink-900); }
+.save-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); flex-wrap: wrap; }
+
+/* --- Blurred Modals & Command Palette --- */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.44);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; z-index: 120; overflow-y: auto;
+}
+.modal-card {
+  background: #fff; border-radius: 14px; width: 100%; max-width: 660px; max-height: 92vh;
+  display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  animation: modalIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-card.modal-wide { max-width: 980px; }
+.modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+.modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: #f8fafc; display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+.cmd-list { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.cmd-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--ink-900); font-family: inherit;
+  font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.cmd-item:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+.cmd-item small { color: var(--ink-500); font-weight: 500; }
+
+.confirm-warning { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #92400e; border-radius: 9px; padding: 10px 13px; font-size: 12.5px; margin-bottom: 12px; }
+.confirm-kv { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+.confirm-kv th { text-align: left; width: 34%; padding: 7px 10px; background: #f8fafc; border: 1px solid var(--border); color: var(--ink-700); }
+.confirm-kv td { padding: 7px 10px; border: 1px solid var(--border); color: var(--ink-900); font-weight: 600; }
+.callback-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f8fafc; border: 1px dashed var(--border-strong); border-radius: 8px; padding: 9px 11px; font-family: ui-monospace, monospace; font-size: 12px; margin-bottom: 12px; }
+
+/* Print-Ready Quote PDF keeps clean wfhub letterhead for customers */
+.pdf-sheet { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; color: #0f172a; }
+.pdf-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 18px; }
+.pdf-logo { height: 46px; }
+.pdf-title-box { text-align: right; }
+.pdf-title-box h1 { margin: 0; font-size: 21px; letter-spacing: 0.04em; color: #0f172a; }
+.pdf-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; font-size: 12.5px; }
+.pdf-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; }
+.pdf-box h4 { margin: 0 0 5px; font-size: 10.5px; text-transform: uppercase; color: var(--ink-500); }
+.pdf-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
+.pdf-table th { background: #0f172a; color: #fff; padding: 8px 9px; text-align: left; }
+.pdf-table td { padding: 7px 9px; border-bottom: 1px solid var(--border); }
+.pdf-totals { margin-left: auto; width: 250px; font-size: 13px; }
+.pdf-totals-row { display: flex; justify-content: space-between; padding: 4px 0; }
+.pdf-totals-row.total { border-top: 2px solid #0f172a; margin-top: 6px; padding-top: 7px; font-size: 15.5px; font-weight: 800; }
+
+.empty-state { text-align: center; padding: 36px 20px; color: var(--ink-500); }
+.empty-state h3 { margin: 0 0 6px; color: var(--ink-900); }
+
+.toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 160; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(10px);
+  color: #fff; padding: 10px 15px; border-radius: 10px;
+  font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-md);
+  border-left: 3px solid var(--accent); max-width: 360px;
+}
+.toast.success { border-left-color: #10b981; }
+.toast.error { border-left-color: #f43f5e; background: #881337; }
+
+@media print {
+  body * { visibility: hidden; }
+  #pdfPrintArea, #pdfPrintArea * { visibility: visible; }
+  #pdfPrintArea { position: fixed; inset: 0; border: none !important; padding: 16px !important; }
+}
+
+/* White-label interactive demo polish */
+html, body { height: auto; min-height: 100%; overflow-y: auto; background: #f4f6fb; color: #0f172a; font-family: 'Inter', system-ui, sans-serif; }
+.web-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; padding: 10px 22px 0; }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; }
+.wl-brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; font-size: 16.5px; color: #0f172a; letter-spacing: -.02em; }
+.wl-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#4f46e5,#0ea5e9); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(79,70,229,.25); }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.k-btn { padding: 5px 11px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #475569; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.k-btn:hover { border-color: #4f46e5; color: #4f46e5; }
+.back-link { padding: 5px 11px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 12px; font-weight: 600; text-decoration: none; }
+.back-link:hover { border-color: #4f46e5; color: #4f46e5; }
+.topbar-nav-row { overflow-x: auto; scrollbar-width: thin; padding-bottom: 8px; }
+.topnav { display: flex; gap: 4px; flex-wrap: nowrap; }
+.nav-tab { padding: 6px 12px; border: 0; border-radius: 8px; background: transparent; color: #64748b; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: .15s; }
+.nav-tab:hover { background: #f1f5f9; color: #0f172a; }
+.nav-tab.on { background: #eef2ff; color: #4f46e5; }
+.pill-g { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.pill-i { background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.pill-a { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.pill-r { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.main-wrap { width: min(1380px, 100%); margin: 0 auto; padding: 18px 22px 42px; display: grid; gap: 16px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi-card { background: #fff; border: 1px solid rgba(15,23,42,.08); border-radius: 13px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+.kpi-card small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+.kpi-card b { display: block; font-size: 23px; color: #0f172a; margin-top: 4px; font-family: 'Plus Jakarta Sans', sans-serif; }
+.kpi-card span { font-size: 12px; color: #059669; font-weight: 600; }
+.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .95fr); gap: 16px; align-items: start; }
+.card-box { background: #fff; border: 1px solid rgba(15,23,42,.08); border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-head h2, .card-head h3 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; color: #0f172a; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.search-in, .sel-in { padding: 7px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; color: #0f172a; background: #fff; outline: none; }
+.search-in { flex: 1; min-width: 180px; }
+.search-in:focus, .sel-in:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+.fchip { padding: 5px 11px; border: 1px solid #cbd5e1; border-radius: 99px; background: #fff; color: #475569; font-size: 12px; font-weight: 600; cursor: pointer; }
+.fchip.on { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.dt th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #64748b; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+table.dt td { padding: 10px; border-bottom: 1px solid #f1f5f9; color: #1e293b; vertical-align: middle; }
+table.dt tr:hover td { background: #f8fafc; }
+.sku-sub { display: block; color: #64748b; font-size: 11.5px; margin-top: 2px; }
+.qty-ctl { display: inline-flex; align-items: center; gap: 6px; }
+.qbtn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-weight: 700; cursor: pointer; line-height: 1; }
+.qbtn:hover { border-color: #4f46e5; color: #4f46e5; }
+.guard-box { margin-top: 12px; background: #f8fafc; border: 1.5px solid #c7d2fe; border-radius: 11px; padding: 13px 15px; }
+.guard-title { font-size: 12.5px; font-weight: 700; color: #4338ca; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.guard-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.8px; color: #334155; padding: 4px 0; }
+.guard-tot { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; color: #0f172a; border-top: 1px solid #cbd5e1; margin-top: 8px; padding-top: 8px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.b-pri { background: #4f46e5; color: #fff; border: 0; border-radius: 9px; padding: 8px 15px; font-size: 12.8px; font-weight: 600; cursor: pointer; }
+.b-pri:hover { background: #4338ca; }
+.b-pri:disabled { opacity: .45; cursor: default; }
+.b-sec { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 9px; padding: 8px 13px; font-size: 12.8px; font-weight: 600; cursor: pointer; }
+.b-sec:hover { border-color: #4f46e5; color: #4f46e5; }
+.comp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.comp-card { border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 16px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+.comp-card.best { border-color: #4f46e5; box-shadow: 0 8px 24px rgba(79,70,229,.12); background: linear-gradient(180deg,#fafbff,#fff); }
+.comp-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: #0f172a; }
+.comp-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 12.8px; color: #334155; }
+.bar-bg { height: 9px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-top: 5px; }
+.bar-fg { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#4f46e5,#0ea5e9); }
+.toast { position: fixed; right: 20px; bottom: 20px; z-index: 90; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; box-shadow: 0 12px 30px rgba(15,23,42,.28); display: none; max-width: 380px; }
+.toast.on { display: block; }
+.modal-bg { position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,.55); backdrop-filter: blur(4px); display: none; place-items: center; padding: 16px; }
+.modal-bg.on { display: grid; }
+.modal-card { width: min(620px, 100%); background: #fff; border-radius: 15px; border: 1px solid #e2e8f0; box-shadow: 0 24px 60px rgba(15,23,42,.3); overflow: hidden; }
+.modal-hd { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+.modal-hd b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; }
+.modal-bd { padding: 16px 18px; max-height: 72vh; overflow-y: auto; }
+.demo-foot { text-align: center; padding: 14px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; background: #fff; margin-top: auto; }
+@media(max-width: 960px) { .kpi-strip { grid-template-columns: repeat(2,1fr); } .split, .comp-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="web-shell">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="wl-brand">
+        <span class="wl-mark">WH</span>
+        Sales &amp; Operations Workflow Hub
+        <span class="pill-i">Interactive White-Label Demo</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="k-btn" id="cmdBtn">&#8984;K Quick Jump</button>
+        <span class="pill-g">&#9679; CRM Connected &middot; Confirm-Before-Write</span>
+        <span class="pill-i" id="syncBadge">2-Way Excel &harr; Cloud KV</span>
+        <a class="back-link" href="index.html#projects">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+    <div class="topbar-nav-row">
+      <nav class="topnav" id="topNav" role="tablist"></nav>
+    </div>
+  </header>
+
+  <main class="main-wrap" id="appMain"></main>
+
+  <footer class="demo-foot">
+    White-labeled interactive operational dashboard built by Mark Kevin Inumerables &middot; 100% fictional accounts, SKUs, and pricing for public demonstration.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal-bg" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Jump">
+  <div class="modal-card">
+    <div class="modal-hd"><b>&#8984;K Quick Jump — Switch Module or Account</b><button type="button" class="b-sec" id="cmdClose" style="padding:4px 10px">Esc</button></div>
+    <div class="modal-bd">
+      <input id="cmdIn" class="search-in" style="width:100%;margin-bottom:10px" placeholder="Type module name (e.g. Quotes, Pricing, Accounts, Insights)...">
+      <div id="cmdList" style="display:grid;gap:6px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="pdfModal" role="dialog" aria-modal="true" aria-label="Branded Quote PDF Preview">
+  <div class="modal-card">
+    <div class="modal-hd"><b>Branded Quote PDF Preview (Sample)</b><button type="button" class="b-sec" id="pdfClose" style="padding:4px 10px">Close</button></div>
+    <div class="modal-bd" id="pdfBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var MODS = [
+    ["quotes","Quotes & Builder"],
+    ["pricing","Pricing & Bid Compare"],
+    ["accounts","Accounts"],
+    ["products","998+ Products"],
+    ["orders","Sales Orders"],
+    ["insights","Insights"],
+    ["leads","Leads"],
+    ["inventory","Inventory"],
+    ["calendar","Calendar"],
+    ["map","Territory Map"],
+    ["transactions","Transactions"],
+    ["tradeins","Trade-Ins"],
+    ["promos","Promos"]
+  ];
+
+  var ACCOUNTS = [
+    {id:"ACC-101", name:"Metro Health Group (Sample)", contact:"Elena Vance · Operations Director", territory:"West Territory", status:"Converted", openQuotes:3, ytd:42800, renewal:"Pads due in 42 days"},
+    {id:"ACC-102", name:"Pacific Unified School District (Sample)", contact:"David Morales · Safety Lead", territory:"West Territory", status:"Converted", openQuotes:2, ytd:61450, renewal:"Batteries due in 18 days"},
+    {id:"ACC-103", name:"Summit Athletics & Wellness (Sample)", contact:"Claire Bennett · Facilities Mgr", territory:"Central Territory", status:"Converted", openQuotes:1, ytd:19200, renewal:"Compliant through Nov 2027"},
+    {id:"ACC-104", name:"Harbor Logistics Terminal (Sample)", contact:"Marcus Reid · Compliance Officer", territory:"East Territory", status:"Converted", openQuotes:2, ytd:34900, renewal:"Annual inspection in 29 days"},
+    {id:"ACC-105", name:"Redwood Construction Partners (Sample)", contact:"Hannah Cho · Procurement Lead", territory:"West Territory", status:"Converted", openQuotes:1, ytd:27600, renewal:"Site kits due in 55 days"}
+  ];
+
+  var CATALOG = [
+    {sku:"SFT-PRO-101", name:"Dual-Mode Safety Unit Pro", brand:"MedGuard Pro", cat:"Primary Units", price:1695, stock:"In Stock (48)"},
+    {sku:"PAD-ADU-204", name:"Adult Replacement Electrode Pad Set (2-Yr)", brand:"MedGuard Pro", cat:"Consumables", price:89, stock:"In Stock (215)"},
+    {sku:"BAT-LTH-412", name:"Long-Life Lithium Battery Pack (4-Yr)", brand:"MedGuard Pro", cat:"Consumables", price:245, stock:"In Stock (74)"},
+    {sku:"CAB-ALM-309", name:"Alarmed Surface-Mount Wall Cabinet", brand:"SafetyAccess", cat:"Enclosures", price:185, stock:"In Stock (62)"},
+    {sku:"TRM-KIT-518", name:"Workplace Bleeding Control & Trauma Kit", brand:"SafetyAccess", cat:"Kits", price:115, stock:"Low Stock (11)"},
+    {sku:"SGN-3D-602", name:"High-Visibility 3D Wall Projection Sign", brand:"SafetyAccess", cat:"Signage", price:34, stock:"In Stock (190)"},
+    {sku:"MON-TRK-710", name:"Annual Compliance & Readiness Tracking Plan", brand:"Apex Ready", cat:"Services", price:120, stock:"Digital"},
+    {sku:"TRN-CP-805", name:"On-Site Staff Readiness Training Module", brand:"Apex Ready", cat:"Services", price:450, stock:"Schedulable"}
+  ];
+
+  var ORDERS = [
+    {id:"QT-2026-418", acc:"Metro Health Group (Sample)", rep:"Territory West", items:8, total:3966, stage:"Ready for Follow-Up", updated:"Today, 9:40 AM"},
+    {id:"QT-2026-415", acc:"Pacific Unified School District (Sample)", rep:"Territory West", items:24, total:18420, stage:"Approved & Synced", updated:"Yesterday"},
+    {id:"QT-2026-411", acc:"Harbor Logistics Terminal (Sample)", rep:"Territory East", items:12, total:7640, stage:"Awaiting PO", updated:"Dec 24"},
+    {id:"QT-2026-408", acc:"Summit Athletics & Wellness (Sample)", rep:"Territory Central", items:6, total:2890, stage:"Approved & Synced", updated:"Dec 22"}
+  ];
+
+  var state = {
+    mod: "quotes",
+    accId: "ACC-101",
+    brandFilter: "All",
+    search: "",
+    promoOn: true,
+    sel: {"SFT-PRO-101": 2, "PAD-ADU-204": 4, "CAB-ALM-309": 2},
+    confirmed: false,
+    syncText: "Synced 2m ago",
+    accSearch: ""
+  };
+
+  function $(s, r){ return (r || document).querySelector(s); }
+  function money(n){ return "$" + Number(n).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function moneyInt(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function(){ t.classList.remove("on"); }, 3200);
+  }
+  function getAccount(){
+    for(var i=0;i<ACCOUNTS.length;i++) if(ACCOUNTS[i].id===state.accId) return ACCOUNTS[i];
+    return ACCOUNTS[0];
+  }
+  function calcQuote(){
+    var lines = [], subtotal = 0, qtyTotal = 0;
+    CATALOG.forEach(function(p){
+      var q = state.sel[p.sku] || 0;
+      if(q > 0){
+        lines.push({sku:p.sku, name:p.name, qty:q, unit:p.price, ext:q*p.price});
+        subtotal += q*p.price;
+        qtyTotal += q;
+      }
+    });
+    var discount = (state.promoOn && subtotal >= 1500) ? 150 : 0;
+    return {lines:lines, subtotal:subtotal, discount:discount, total:Math.max(0, subtotal - discount), qtyTotal:qtyTotal};
+  }
+
+  function renderNav(){
+    var nav = $("#topNav");
+    nav.innerHTML = "";
+    MODS.forEach(function(m){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "nav-tab" + (state.mod === m[0] ? " on" : "");
+      b.textContent = m[1];
+      b.onclick = function(){ state.mod = m[0]; render(); };
+      nav.appendChild(b);
+    });
+  }
+
+  function kpiHeader(){
+    var activeVal = ORDERS.reduce(function(a,o){ return a + o.total; }, 0);
+    return '<div class="kpi-strip">' +
+      '<div class="kpi-card"><small>Catalog Indexed</small><b>998+ SKUs</b><span>Auto-paginated brand matrix</span></div>' +
+      '<div class="kpi-card"><small>Active Sample Quotes</small><b>' + moneyInt(activeVal + 51734) + '</b><span>' + (ORDERS.length + 10) + ' quotes tracked in pipeline</span></div>' +
+      '<div class="kpi-card"><small>CRM Safety Guard</small><b>100% Reviewed</b><span>Zero unconfirmed CRM writes</span></div>' +
+      '<div class="kpi-card"><small>2-Way Sync Status</small><b>' + state.syncText + '</b><span>Local Excel &harr; Cloudflare KV</span></div>' +
+    '</div>';
+  }
+
+  function renderQuotes(){
+    var acc = getAccount();
+    var q = calcQuote();
+    var brands = ["All","MedGuard Pro","SafetyAccess","Apex Ready"];
+    var filtered = CATALOG.filter(function(p){
+      var okBrand = state.brandFilter === "All" || p.brand === state.brandFilter;
+      var s = state.search.trim().toLowerCase();
+      var okText = !s || p.name.toLowerCase().indexOf(s) > -1 || p.sku.toLowerCase().indexOf(s) > -1 || p.brand.toLowerCase().indexOf(s) > -1;
+      return okBrand && okText;
+    });
+
+    var rowsHtml = filtered.map(function(p){
+      var qty = state.sel[p.sku] || 0;
+      return '<tr>' +
+        '<td><b>' + p.name + '</b><span class="sku-sub">SKU: ' + p.sku + ' &middot; ' + p.cat + '</span></td>' +
+        '<td>' + p.brand + '</td>' +
+        '<td><div class="qty-ctl">' +
+          '<button type="button" class="qbtn" data-dec="' + p.sku + '">&minus;</button>' +
+          '<span style="min-width:20px;text-align:center;font-weight:700">' + qty + '</span>' +
+          '<button type="button" class="qbtn" data-inc="' + p.sku + '">+</button>' +
+        '</div></td>' +
+        '<td style="text-align:right;font-weight:600">' + moneyInt(p.price) + '</td>' +
+      '</tr>';
+    }).join("");
+
+    var lineRows = q.lines.length ? q.lines.map(function(l){
+      return '<div class="guard-row"><span>' + l.qty + ' &times; ' + l.name + '</span><b>' + money(l.ext) + '</b></div>';
+    }).join("") : '<div class="guard-row" style="color:#64748b"><span>No products selected yet — use + on the left table.</span><b>$0.00</b></div>';
+
+    var accOpts = ACCOUNTS.map(function(a){
+      return '<option value="' + a.id + '"' + (a.id===state.accId?' selected':'') + '>' + a.name + '</option>';
+    }).join("");
+
+    var brandBtns = brands.map(function(b){
+      return '<button type="button" class="fchip' + (state.brandFilter===b?' on':'') + '" data-brand="' + b + '">' + b + '</button>';
+    }).join("");
+
+    return kpiHeader() +
+    '<div class="split">' +
+      '<div class="card-box">' +
+        '<div class="card-head"><h2>Cascading Brand Product Selector (Sample Catalog)</h2><span class="pill-i">Step 3 of 4 &middot; Product Builder</span></div>' +
+        '<div class="toolbar"><input id="prodSearch" class="search-in" placeholder="Filter by SKU, product, or brand..." value="' + state.search.replace(/"/g,'&quot;') + '">' + brandBtns + '</div>' +
+        '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Product / SKU</th><th>Brand</th><th>Qty</th><th style="text-align:right">Unit</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+      '</div>' +
+      '<div class="card-box">' +
+        '<div class="card-head"><h2>Confirm-Before-Write CRM Review</h2><span class="pill-a">Converted Accounts Only</span></div>' +
+        '<div style="display:grid;gap:8px;margin-bottom:10px">' +
+          '<label style="font-size:11.5px;font-weight:700;color:#64748b;text-transform:uppercase">Target Converted Account<br>' +
+            '<select id="accSel" class="sel-in" style="width:100%;margin-top:4px">' + accOpts + '</select>' +
+          '</label>' +
+          '<div style="font-size:12.5px;color:#334155;line-height:1.5"><b>Contact:</b> ' + acc.contact + '<br><b>Territory:</b> ' + acc.territory + ' &middot; <span style="color:#059669;font-weight:600">' + acc.renewal + '</span></div>' +
+        '</div>' +
+        '<div class="guard-box">' +
+          '<div class="guard-title"><span>Explicit Write Confirmation Required</span><span class="pill-g">' + (state.confirmed ? 'Written to CRM' : 'Ready to Verify') + '</span></div>' +
+          lineRows +
+          (q.discount ? '<div class="guard-row" style="color:#059669"><span>Bundle Promo Discount (Sample)</span><b>-' + money(q.discount) + '</b></div>' : '') +
+          '<div class="guard-tot"><span>Verified Quote Total (' + q.qtyTotal + ' units)</span><span>' + money(q.total) + '</span></div>' +
+        '</div>' +
+        '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#334155">' +
+          '<input type="checkbox" id="promoChk"' + (state.promoOn?' checked':'') + '><label for="promoChk">Apply $150 Bundle Promo on quotes over $1,500</label>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="b-pri" id="confirmWrite"' + (q.lines.length?'':' disabled') + '>' + (state.confirmed ? '&#10003; Confirmed &amp; Logged to Orders' : 'Confirm &amp; Write to CRM') + '</button>' +
+          '<button type="button" class="b-sec" id="previewPdf"' + (q.lines.length?'':' disabled') + '>Preview Quote PDF</button>' +
+          '<button type="button" class="b-sec" id="syncBtn">Sync Excel Bridge</button>' +
+        '</div>' +
+        '<div style="margin-top:10px;font-size:11.5px;color:#64748b">&#128274; Safety design: OAuth credentials remain local in .env &middot; Companion Chrome extension verifies active CRM tab before any write.</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPricing(){
+    var tiers = [
+      {
+        name:"Option A · Standard Single-Site Bid", tag:"Baseline", badge:"pill-a", best:false, price:"$3,966", unit:"$1,983 / station", lead:"5–7 business days",
+        items:["2× Dual-Mode Safety Unit Pro","4× Adult Electrode Pad Sets","2× Alarmed Surface Cabinets","Standard 4-year factory warranty","Self-managed expiry spreadsheet"],
+        preset:{"SFT-PRO-101":2,"PAD-ADU-204":4,"CAB-ALM-309":2}
+      },
+      {
+        name:"Option B · Managed Fleet Bid (Recommended)", tag:"Best Value · Lowest 4-Yr Cost", badge:"pill-g", best:true, price:"$4,206", unit:"$1,890 / station eff.", lead:"3–5 business days",
+        items:["2× Dual-Mode Safety Unit Pro","4× Adult Electrode Pad Sets","2× Alarmed Surface Cabinets","2× Annual Readiness Tracking Plans","Automated 60-day pad/battery alerts + -$150 promo"],
+        preset:{"SFT-PRO-101":2,"PAD-ADU-204":4,"CAB-ALM-309":2,"MON-TRK-710":2}
+      },
+      {
+        name:"Option C · Turnkey Multi-Site Deployment", tag:"Enterprise", badge:"pill-i", best:false, price:"$6,431", unit:"Includes staff training", lead:"5–10 business days",
+        items:["3× Dual-Mode Safety Unit Pro","6× Adult Electrode Pad Sets","3× Alarmed Cabinets + 3D Signage","2× Bleeding Control Trauma Kits","On-site Staff Readiness Training included"],
+        preset:{"SFT-PRO-101":3,"PAD-ADU-204":6,"CAB-ALM-309":3,"SGN-3D-602":3,"TRM-KIT-518":2,"TRN-CP-805":1}
+      }
+    ];
+    return kpiHeader() +
+    '<div class="card-box">' +
+      '<div class="card-head"><h2>Side-by-Side Bid &amp; Tier Comparison Matrix (Sample)</h2><span class="pill-i">Calm, Scannable Decision Layout</span></div>' +
+      '<p style="margin:0 0 14px;font-size:13px;color:#475569">Compare vendor/package quotes side by side—unit economics, lead times, warranty coverage, and included deliverables—then load any winning bid straight into the Quote Builder in one click.</p>' +
+      '<div class="comp-grid">' +
+        tiers.map(function(t, idx){
+          return '<div class="comp-card' + (t.best?' best':'') + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:14.5px">' + t.name + '</b><span class="' + t.badge + '">' + t.tag + '</span></div>' +
+            '<div class="comp-price">' + t.price + ' <span style="font-size:12.5px;font-weight:600;color:#64748b">' + t.unit + '</span></div>' +
+            '<div style="font-size:12px;color:#475569">Estimated Lead Time: <b>' + t.lead + '</b></div>' +
+            '<ul class="comp-list">' + t.items.map(function(i){ return '<li>&#10003; ' + i + '</li>'; }).join("") + '</ul>' +
+            '<button type="button" class="' + (t.best?'b-pri':'b-sec') + '" style="margin-top:auto" data-load-tier="' + idx + '">Load Bid into Quote Builder &rarr;</button>' +
+          '</div>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderAccounts(){
+    var s = state.accSearch.trim().toLowerCase();
+    var list = ACCOUNTS.filter(function(a){
+      return !s || a.name.toLowerCase().indexOf(s)>-1 || a.contact.toLowerCase().indexOf(s)>-1 || a.territory.toLowerCase().indexOf(s)>-1;
+    });
+    return kpiHeader() +
+    '<div class="card-box">' +
+      '<div class="card-head"><h2>Converted CRM Accounts (Sample Territory Book)</h2><span class="pill-g">' + list.length + ' Active Accounts</span></div>' +
+      '<div class="toolbar"><input id="accSearch" class="search-in" placeholder="Search sample accounts, contacts, or territories..." value="' + state.accSearch.replace(/"/g,'&quot;') + '"></div>' +
+      '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Account &amp; Primary Contact</th><th>Territory</th><th>YTD Volume</th><th>Renewal Alert</th><th>Action</th></tr></thead><tbody>' +
+      list.map(function(a){
+        return '<tr><td><b>' + a.name + '</b><span class="sku-sub">' + a.contact + '</span></td><td>' + a.territory + '</td><td><b>' + moneyInt(a.ytd) + '</b></td><td><span class="' + (a.renewal.indexOf('18')>-1?'pill-r':(a.renewal.indexOf('due')>-1||a.renewal.indexOf('29')>-1?'pill-a':'pill-g')) + '">' + a.renewal + '</span></td><td><button type="button" class="b-sec" style="padding:5px 10px;font-size:12px" data-quote-acc="' + a.id + '">Build Quote &rarr;</button></td></tr>';
+      }).join("") +
+      '</tbody></table></div>' +
+    '</div>';
+  }
+
+  function renderProducts(){
+    return kpiHeader() +
+    '<div class="card-box">' +
+      '<div class="card-head"><h2>998+ Indexed Product Catalog (Sample Excerpt)</h2><span class="pill-i">Live Matrix Sync</span></div>' +
+      '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>SKU</th><th>Product Name</th><th>Brand</th><th>Category</th><th>Inventory</th><th style="text-align:right">List Price</th><th></th></tr></thead><tbody>' +
+      CATALOG.map(function(p){
+        return '<tr><td><code>' + p.sku + '</code></td><td><b>' + p.name + '</b></td><td>' + p.brand + '</td><td>' + p.cat + '</td><td><span class="' + (p.stock.indexOf('Low')>-1?'pill-a':'pill-g') + '">' + p.stock + '</span></td><td style="text-align:right;font-weight:700">' + money(p.price) + '</td><td><button type="button" class="b-sec" style="padding:4px 10px;font-size:12px" data-add-jump="' + p.sku + '">+ Add to Quote</button></td></tr>';
+      }).join("") +
+      '</tbody></table></div>' +
+    '</div>';
+  }
+
+  function renderOrders(){
+    return kpiHeader() +
+    '<div class="card-box">' +
+      '<div class="card-head"><h2>Quotes &amp; Sales Orders Pipeline (Sample)</h2><span class="pill-g">' + ORDERS.length + ' Active Records</span></div>' +
+      '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Quote / Order ID</th><th>Account</th><th>Territory</th><th>Units</th><th style="text-align:right">Total</th><th>Status</th><th>Updated</th></tr></thead><tbody>' +
+      ORDERS.map(function(o){
+        var cls = o.stage.indexOf('Approved')>-1 ? 'pill-g' : (o.stage.indexOf('Follow')>-1 ? 'pill-i' : 'pill-a');
+        return '<tr><td><b>' + o.id + '</b></td><td>' + o.acc + '</td><td>' + o.rep + '</td><td>' + o.items + '</td><td style="text-align:right;font-weight:700">' + money(o.total) + '</td><td><span class="' + cls + '">' + o.stage + '</span></td><td>' + o.updated + '</td></tr>';
+      }).join("") +
+      '</tbody></table></div>' +
+    '</div>';
+  }
+
+  function renderInsights(){
+    var reps = [
+      ["West Territory (Sample)", 131850, 72],
+      ["East Territory (Sample)", 74200, 46],
+      ["Central Territory (Sample)", 51900, 34]
+    ];
+    return kpiHeader() +
+    '<div class="split">' +
+      '<div class="card-box">' +
+        '<div class="card-head"><h2>Territory Pipeline Performance (Sample)</h2><span class="pill-i">Q4 Snapshot</span></div>' +
+        reps.map(function(r){
+          return '<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>' + r[0] + '</b><span>' + moneyInt(r[1]) + ' (' + r[2] + '% of goal)</span></div><div class="bar-bg"><div class="bar-fg" style="width:' + r[2] + '%"></div></div></div>';
+        }).join("") +
+      '</div>' +
+      '<div class="card-box">' +
+        '<div class="card-head"><h2>Automated Compliance &amp; Follow-Up Queue</h2><span class="pill-a">Actionable Alerts</span></div>' +
+        '<div style="display:grid;gap:10px;font-size:13px">' +
+          '<div style="padding:10px;border:1px solid #fecaca;background:#fef2f2;border-radius:10px"><b>Pacific Unified School District (Sample)</b><br>Battery renewal window opens in 18 days — pre-built quote ready.</div>' +
+          '<div style="padding:10px;border:1px solid #fde68a;background:#fffbeb;border-radius:10px"><b>Harbor Logistics Terminal (Sample)</b><br>Annual compliance inspection in 29 days — follow-up scheduled.</div>' +
+          '<div style="padding:10px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:10px"><b>2-Way Sync Integrity</b><br>Last Excel ↔ Cloudflare KV reconciliation completed with 0 conflicts.</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderModuleStub(title, subtitle, rows){
+    return kpiHeader() +
+    '<div class="card-box">' +
+      '<div class="card-head"><h2>' + title + '</h2><span class="pill-i">' + subtitle + '</span></div>' +
+      '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Item</th><th>Context</th><th>Status</th></tr></thead><tbody>' +
+      rows.map(function(r){
+        return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td><span class="' + r[3] + '">' + r[2] + '</span></td></tr>';
+      }).join("") +
+      '</tbody></table></div>' +
+    '</div>';
+  }
+
+  function render(){
+    renderNav();
+    var m = $("#appMain");
+    if(state.mod==="quotes") m.innerHTML = renderQuotes();
+    else if(state.mod==="pricing") m.innerHTML = renderPricing();
+    else if(state.mod==="accounts") m.innerHTML = renderAccounts();
+    else if(state.mod==="products") m.innerHTML = renderProducts();
+    else if(state.mod==="orders") m.innerHTML = renderOrders();
+    else if(state.mod==="insights") m.innerHTML = renderInsights();
+    else if(state.mod==="leads") m.innerHTML = renderModuleStub("Inbound Sales Leads (Read-Only Gate)", "Convert in CRM before quoting", [
+      ["Northstar Property Group (Sample)","Requested 6-site safety quote · West Territory","New Lead","pill-i"],
+      ["Clearwater Clinics Network (Sample)","Inquired about battery renewal bundle","Qualifying","pill-a"],
+      ["Cascade Builders LLC (Sample)","Requested compliance brochure pack","Brochure Sent","pill-g"]
+    ]);
+    else if(state.mod==="inventory") m.innerHTML = renderModuleStub("Warehouse Inventory & Stock Alerts", "Synced from local workbook", [
+      ["Dual-Mode Safety Unit Pro (SFT-PRO-101)","48 units on hand · Reorder threshold: 15","Healthy","pill-g"],
+      ["Workplace Trauma Kit (TRM-KIT-518)","11 units on hand · Reorder threshold: 15","Low Stock","pill-a"],
+      ["Adult Electrode Pad Set (PAD-ADU-204)","215 units on hand · Batch exp 2028","Healthy","pill-g"]
+    ]);
+    else if(state.mod==="calendar") m.innerHTML = renderModuleStub("Renewals & Executive Follow-Up Calendar", "Upcoming 30 Days (Sample)", [
+      ["Jan 14 · Pacific Unified Battery Renewal","18 days remaining · Quote QT-2026-415 prepared","Priority","pill-r"],
+      ["Jan 25 · Harbor Logistics Annual Check","29 days remaining · Reminder queued","Scheduled","pill-a"],
+      ["Feb 07 · Metro Health Pad Cycle","42 days remaining · Follow-up draft ready","On Track","pill-g"]
+    ]);
+    else if(state.mod==="map") m.innerHTML = renderModuleStub("Territory Coverage & Account Distribution", "3 Active U.S. Regions (Sample)", [
+      ["West Territory","3 Converted Accounts · $131,850 YTD · 6 open quotes","Active","pill-g"],
+      ["East Territory","1 Converted Account · $34,900 YTD · 2 open quotes","Active","pill-i"],
+      ["Central Territory","1 Converted Account · $19,200 YTD · 1 open quote","Expanding","pill-a"]
+    ]);
+    else if(state.mod==="transactions") m.innerHTML = renderModuleStub("2-Way Transaction & Audit Log", "Zero unreviewed CRM mutations", [
+      ["Today 09:40 AM · Quote QT-2026-418 Verified","Metro Health Group · $3,966.00 · Explicit review passed","Verified","pill-g"],
+      ["Yesterday · Excel Workbook Reconciled","998+ SKUs hashed & synced to Cloudflare KV snapshot","Synced","pill-i"],
+      ["Dec 24 · Quote QT-2026-411 Exported","Branded PDF generated & emailed for buyer approval","Completed","pill-g"]
+    ]);
+    else if(state.mod==="tradeins") m.innerHTML = renderModuleStub("Equipment Trade-In & Credit Tracker", "Sample 2026 Credits", [
+      ["Legacy Unit Trade-In Credit ($200/unit)","Eligible on Dual-Mode Safety Unit Pro upgrades","Active","pill-g"],
+      ["Multi-Site Fleet Swap (5+ Units)","Includes free disposal manifest & compliance log","Active","pill-i"]
+    ]);
+    else if(state.mod==="promos") m.innerHTML = renderModuleStub("Active 2026 Manufacturer Promos & Spiffs", "Auto-applied in Quote Builder", [
+      ["Bundle Promo ($150 Off $1,500+)","Automatically calculated in Confirm-Before-Write panel","Active","pill-g"],
+      ["Q1 School & Municipal Readiness Package","Complimentary 3D Wall Sign per safety unit","Active","pill-i"]
+    ]);
+    bindPageEvents();
+  }
+
+  function bindPageEvents(){
+    var ps = $("#prodSearch");
+    if(ps) ps.oninput = function(){ state.search = ps.value; render(); var el=$("#prodSearch"); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);} };
+    var as = $("#accSearch");
+    if(as) as.oninput = function(){ state.accSearch = as.value; render(); var el=$("#accSearch"); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);} };
+    var sel = $("#accSel");
+    if(sel) sel.onchange = function(){ state.accId = sel.value; state.confirmed = false; render(); };
+    var pc = $("#promoChk");
+    if(pc) pc.onchange = function(){ state.promoOn = pc.checked; state.confirmed = false; render(); };
+
+    document.querySelectorAll("[data-brand]").forEach(function(b){
+      b.onclick = function(){ state.brandFilter = b.getAttribute("data-brand"); render(); };
+    });
+    document.querySelectorAll("[data-inc]").forEach(function(b){
+      b.onclick = function(){ var k=b.getAttribute("data-inc"); state.sel[k]=(state.sel[k]||0)+1; state.confirmed=false; render(); };
+    });
+    document.querySelectorAll("[data-dec]").forEach(function(b){
+      b.onclick = function(){ var k=b.getAttribute("data-dec"); state.sel[k]=Math.max(0,(state.sel[k]||0)-1); if(!state.sel[k]) delete state.sel[k]; state.confirmed=false; render(); };
+    });
+    document.querySelectorAll("[data-quote-acc]").forEach(function(b){
+      b.onclick = function(){ state.accId = b.getAttribute("data-quote-acc"); state.mod = "quotes"; state.confirmed = false; render(); toast("Loaded account into Quote Builder."); };
+    });
+    document.querySelectorAll("[data-add-jump]").forEach(function(b){
+      b.onclick = function(){ var k=b.getAttribute("data-add-jump"); state.sel[k]=(state.sel[k]||0)+1; state.mod="quotes"; state.confirmed=false; render(); toast("Added " + k + " to Quote Builder."); };
+    });
+    var tierPresets = [
+      {"SFT-PRO-101":2,"PAD-ADU-204":4,"CAB-ALM-309":2},
+      {"SFT-PRO-101":2,"PAD-ADU-204":4,"CAB-ALM-309":2,"MON-TRK-710":2},
+      {"SFT-PRO-101":3,"PAD-ADU-204":6,"CAB-ALM-309":3,"SGN-3D-602":3,"TRM-KIT-518":2,"TRN-CP-805":1}
+    ];
+    document.querySelectorAll("[data-load-tier]").forEach(function(b){
+      b.onclick = function(){
+        var idx = Number(b.getAttribute("data-load-tier"));
+        state.sel = Object.assign({}, tierPresets[idx]);
+        state.mod = "quotes"; state.confirmed = false; render();
+        toast("Loaded bid option into Confirm-Before-Write Quote Builder!");
+      };
+    });
+
+    var cw = $("#confirmWrite");
+    if(cw) cw.onclick = function(){
+      var q = calcQuote(); if(!q.lines.length) return;
+      var acc = getAccount();
+      state.confirmed = true;
+      var newId = "QT-2026-" + (419 + ORDERS.length);
+      ORDERS.unshift({id:newId, acc:acc.name, rep:acc.territory, items:q.qtyTotal, total:q.total, stage:"Approved & Synced", updated:"Just now"});
+      render();
+      toast("Confirmed! Logged " + newId + " (" + money(q.total) + ") to Sales Orders.");
+    };
+    var sb = $("#syncBtn");
+    if(sb) sb.onclick = function(){
+      state.syncText = "Synced just now";
+      $("#syncBadge").textContent = "Synced · Excel ↔ Cloud KV";
+      render();
+      toast("2-Way Excel ↔ Cloudflare KV sample sync completed (0 conflicts).");
+    };
+    var pp = $("#previewPdf");
+    if(pp) pp.onclick = function(){
+      var q = calcQuote(), acc = getAccount();
+      $("#pdfBody").innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">' +
+          '<div><div class="wl-brand"><span class="wl-mark">WH</span> Workflow Hub Quote</div><div style="font-size:12px;color:#64748b;margin-top:4px">White-Label Sample Proposal &middot; Valid 30 Days</div></div>' +
+          '<div style="text-align:right;font-size:12.5px"><b>Prepared for:</b><br>' + acc.name + '<br><span style="color:#64748b">' + acc.contact + '</span></div>' +
+        '</div>' +
+        '<table class="dt"><thead><tr><th>SKU</th><th>Description</th><th>Qty</th><th style="text-align:right">Amount</th></tr></thead><tbody>' +
+        q.lines.map(function(l){ return '<tr><td>' + l.sku + '</td><td>' + l.name + '</td><td>' + l.qty + '</td><td style="text-align:right">' + money(l.ext) + '</td></tr>'; }).join("") +
+        (q.discount ? '<tr style="color:#059669"><td colspan="3"><b>Bundle Promo Discount</b></td><td style="text-align:right"><b>-' + money(q.discount) + '</b></td></tr>' : '') +
+        '<tr><td colspan="3" style="font-weight:800;font-size:14px">Total Quote</td><td style="text-align:right;font-weight:800;font-size:14px">' + money(q.total) + '</td></tr>' +
+        '</tbody></table>';
+      $("#pdfModal").classList.add("on");
+    };
+  }
+
+  /* Command Palette */
+  function drawCmd(q){
+    var s = (q||"").trim().toLowerCase();
+    var box = $("#cmdList"); box.innerHTML = "";
+    MODS.filter(function(m){ return !s || m[1].toLowerCase().indexOf(s)>-1 || m[0].indexOf(s)>-1; }).forEach(function(m){
+      var b = document.createElement("button"); b.type="button"; b.className="b-sec"; b.style.textAlign="left";
+      b.textContent = "Module → " + m[1];
+      b.onclick = function(){ state.mod = m[0]; $("#cmdModal").classList.remove("on"); render(); };
+      box.appendChild(b);
+    });
+  }
+  function openCmd(){ $("#cmdModal").classList.add("on"); $("#cmdIn").value=""; drawCmd(""); $("#cmdIn").focus(); }
+  $("#cmdBtn").onclick = openCmd;
+  $("#cmdClose").onclick = function(){ $("#cmdModal").classList.remove("on"); };
+  $("#cmdIn").oninput = function(){ drawCmd(this.value); };
+  $("#pdfClose").onclick = function(){ $("#pdfModal").classList.remove("on"); };
+  $("#cmdModal").onclick = function(e){ if(e.target===this) this.classList.remove("on"); };
+  $("#pdfModal").onclick = function(e){ if(e.target===this) this.classList.remove("on"); };
+  document.addEventListener("keydown", function(e){
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); openCmd(); }
+    if(e.key==="Escape"){ $("#cmdModal").classList.remove("on"); $("#pdfModal").classList.remove("on"); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
